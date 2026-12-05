@@ -1,6 +1,6 @@
 # Dean's Network and Home Services
 
-> Network, Wi-Fi, Starlink, smart home, and home services based in Pittsburg, Texas, serving East Texas. One local installer — Dean — who sets it up, tests it with you watching, and shows you how it works before he leaves. Tagline: "More than an install. Your whole network, handled." Dean's Network and Home Services is the new single name for the business formerly known as Dean's Handyman Service and Dean's Network and Smart Home — one merged business; the handyman and home repair work continues under "home services" alongside the network and smart home work.
+> Network, Wi-Fi, Starlink, smart home, and home services based in Pittsburg, Texas, serving East Texas. One local installer — Dean — who sets it up, tests it with you watching, and shows you how it works before he leaves. Tagline: "More than an install. Your whole network, handled." His core skill is making it work: he reads the instructions and can write his own — he builds his own mounts, moves plugs and outlets, and modifies and fabricates so the install fits the actual house, not the booklet. Dean's Network and Home Services is the new single name for the business formerly known as Dean's Handyman Service and Dean's Network and Smart Home — one merged business; the handyman and home repair work continues under "home services" alongside the network and smart home work.
 
 ## Contact
 - Phone / text: (281) 917-9914
@@ -13,7 +13,7 @@
 - Based in: Pittsburg, TX 75686
 
 ## Services and prices
-- Starlink installation: $350 base install. Mounts (+$40), longer cable runs (+$50), and wall drops (+$75) are extra and itemized in writing before work starts. Dish mounted right for the roof, cable run clean, aimed and tested, house online before he leaves.
+- Starlink installation: $350 base install. Mounts (+$40), longer cable runs (+$50), and wall drops (+$75) are extra and itemized in writing before work starts. Dish mounted right for the roof, cable run clean, aimed and tested, house online before he leaves. Custom mounts built when the standard mount doesn't fit the roof.
 - Mesh Wi-Fi installation / whole-home Wi-Fi: Wi-Fi dead zone fixes. Starts with a $150 flat Network Checkup — whole-house walk-through, signal tested room by room, mesh units placed where needed, all devices reconnected, every room speed-tested. Bigger installs priced from the checkup with a written quote.
 - Internet to a shop, barn, or gate: point-to-point wireless bridge beaming the home connection to a second building so it runs on the same internet plan. $400 flat labor plus hardware (hardware at shelf price + $29/unit). Mounted, aimed, and speed-tested on your phone before he leaves.
 - Ethernet runs and network cabling: wired Cat6 ethernet drop to a home office for work-from-home internet that doesn't drop, router tuned for rock-solid calls. $150 flat for a single Cat6 drop up to 100 ft.
