@@ -254,6 +254,19 @@
     .mobile-bar{display:flex}
     footer{padding-bottom:5.2rem}
   }
+  /* Press-and-settle: shadow tightens as the button dips (crew #6) */
+  .btn-gold:active{box-shadow:0 3px 8px rgba(242,178,52,.35)}
+  .btn-line:active{box-shadow:0 3px 8px rgba(0,0,0,.3)}
+  .btn-navy:active{box-shadow:0 3px 8px rgba(10,31,68,.25)}
+  .mobile-bar a{transition:transform .15s ease,box-shadow .15s ease}
+  .mobile-bar a:active{transform:scale(.97);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+  /* Staggered scroll reveals (crew #4) — the .rv start state is added by JS
+     only, so with JS off or reduced motion the content simply shows.
+     Transform/opacity only: no layout shift. */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.8,.3,1)}
+  .rv.rv-in{opacity:1;transform:translateY(0)}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important}
     html{scroll-behavior:auto}
@@ -387,5 +400,25 @@
   <a class="m-text" href="sms:+12819179914?body=Hi%20Dean%2C%20I%20need%20help%20with%20my%20network%20%2F%20smart%20home.">Text Dean</a>
 </div>
 
+<script>
+// Staggered scroll reveals (crew #4) — the .rv start state is added by JS
+// only (nothing hidden with JS off) and skipped under prefers-reduced-motion.
+(function(){
+if(!("IntersectionObserver"in window))return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var els=document.querySelectorAll(".card, .step");
+if(!els.length)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add("rv-in");
+  setTimeout(function(){el.classList.remove("rv","rv-in");el.style.transitionDelay=""},1100);
+})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+els.forEach(function(el){
+  if(el.getBoundingClientRect().top<window.innerHeight*.92)return;
+  var p=el.parentNode;p.__rvi=(p.__rvi||0)+1;
+  el.style.transitionDelay=Math.min((p.__rvi-1)*70,350)+"ms";
+  el.classList.add("rv");io.observe(el);
+});
+})();
+</script>
 </body>
 </html>

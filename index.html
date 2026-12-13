@@ -772,6 +772,42 @@
     .mobile-bar{display:flex}
     footer{padding-bottom:5.2rem}
   }
+  /* Press-and-settle: shadow tightens as the button dips (crew #6) */
+  .btn-gold:active{box-shadow:0 3px 8px rgba(242,178,52,.35)}
+  .btn-line:active{box-shadow:0 3px 8px rgba(0,0,0,.3)}
+  .btn-navy:active{box-shadow:0 3px 8px rgba(10,31,68,.25)}
+  .mobile-bar a{transition:transform .15s ease,box-shadow .15s ease}
+  .mobile-bar a:active{transform:scale(.97);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+  /* Staggered scroll reveals (crew #4) — the .rv start state is added by JS
+     only, so with JS off or reduced motion the content simply shows.
+     Transform/opacity only: no layout shift. */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.8,.3,1)}
+  .rv.rv-in{opacity:1;transform:translateY(0)}
+
+  /* Ballpark estimator (crew #5) */
+  .est{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:680px;margin:0 auto;padding:1.7rem 1.4rem;text-align:center;box-shadow:0 12px 32px rgba(10,31,68,.08)}
+  .est-step{margin-top:1.35rem}
+  .est-q{font-weight:700;color:var(--navy);margin-bottom:.55rem}
+  .est-opts{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap}
+  .est-opts button{
+    font:inherit;font-weight:600;padding:.65rem 1.15rem;border-radius:999px;min-height:48px;
+    border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;
+    transition:transform .15s ease,background .2s,color .2s,box-shadow .2s;
+  }
+  .est-opts button:hover{box-shadow:var(--shadow-md)}
+  .est-opts button:active{transform:scale(.97)}
+  .est-opts button.sel{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .est-out{margin-top:1.5rem;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+  .est-out h3{color:var(--navy);margin-bottom:.5rem;font-size:1.05rem}
+  .est-hint{color:var(--muted)}
+  .est-list{list-style:none}
+  .est-list li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+  .est-list li:last-child{border-bottom:none}
+  .est-price{font-weight:700;color:var(--navy);white-space:nowrap;text-align:right}
+  .est-frame{font-weight:600;color:var(--navy);margin-top:.8rem}
+  .est-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important}
     html{scroll-behavior:auto}
@@ -857,6 +893,39 @@
       <p>A real Cat6 ethernet drop to your office — the fix Wi-Fi can't be — plus your router tuned for rock-solid calls. If your paycheck rides on your connection, this is the one.</p>
       <p class="price">$150 flat <span>— single Cat6 drop up to 100 ft</span></p>
     </div>
+  </div>
+</div>
+
+<div class="wrap" id="ballpark">
+  <div class="est" id="estimator">
+    <h2>Build your ballpark</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Three quick taps and a Starlink install builds itself, line by line, from the same prices in the cards above. Nothing bundled, nothing padded.</p>
+    <div class="est-step">
+      <p class="est-q">1 · Where is the dish going?</p>
+      <div class="est-opts" data-step="mount">
+        <button type="button" data-v="roof">Roof or wall</button>
+        <button type="button" data-v="pole">Tall pole</button>
+        <button type="button" data-v="ground">Ground mount</button>
+      </div>
+    </div>
+    <div class="est-step">
+      <p class="est-q">2 · Want the cable hidden inside the wall?</p>
+      <div class="est-opts" data-step="drop">
+        <button type="button" data-v="yes">Yes — wall drop</button>
+        <button type="button" data-v="no">No — standard run</button>
+      </div>
+    </div>
+    <div class="est-step">
+      <p class="est-q">3 · Need Wi-Fi out at a shop or barn too?</p>
+      <div class="est-opts" data-step="shop">
+        <button type="button" data-v="yes">Yes</button>
+        <button type="button" data-v="no">No</button>
+      </div>
+    </div>
+    <div class="est-out" aria-live="polite">
+      <p class="est-hint">Your itemized ballpark builds here as you tap — every line a real price from my rate book.</p>
+    </div>
+    <noscript><p class="est-hint" style="margin-top:1rem">Every price is in the cards above — and your exact quote always comes in writing before any work starts.</p></noscript>
   </div>
 </div>
 
@@ -1072,6 +1141,62 @@ var el=e.target,t=parseFloat(el.getAttribute("data-count")),d=el.hasAttribute("d
 function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1100,1);el.textContent=d?(t*p).toFixed(1):Math.round(t*p);if(p<1)requestAnimationFrame(f)}
 requestAnimationFrame(f);})},{threshold:.4});
 E.forEach(function(el){io.observe(el)});}
+})();
+</script>
+<script>
+// Ballpark estimator (crew #5) — itemized lines only: never a summed total,
+// never a trip fee. PRICE DATA lives in this one block; every figure is
+// already published in the cards and Q&A on this page.
+(function(){
+var P={install:350,mount:40,drop:75,bridge:400};
+var root=document.getElementById("estimator");if(!root)return;
+var out=root.querySelector(".est-out"),S={};
+function lines(){
+  var L=[["Starlink standard install","$"+P.install]];
+  if(S.mount==="roof")L.push(["Roof / wall mount, supplied by me","+$"+P.mount]);
+  else if(S.mount==="pole")L.push(["Tall pole mount","priced in your written quote"]);
+  else if(S.mount==="ground")L.push(["Ground mount","priced in your written quote"]);
+  if(S.drop==="yes")L.push(["Wall drop — cable hidden in the wall","+$"+P.drop]);
+  if(S.shop==="yes")L.push(["Wireless bridge to the shop / barn","$"+P.bridge+" flat labor + hardware at shelf price + $29/unit"]);
+  return L;
+}
+function render(){
+  var L=lines(),h="<h3>Your itemized ballpark</h3><ul class=\"est-list\">";
+  L.forEach(function(x){h+="<li><span>"+x[0]+"</span><span class=\"est-price\">"+x[1]+"</span></li>"});
+  h+="</ul>";
+  if(S.mount&&S.drop&&S.shop){
+    h+="<p class=\"est-frame\">That's a ballpark — your exact quote comes in writing before any work starts.</p>";
+    h+="<div class=\"est-cta\"><a class=\"btn btn-gold\" href=\"sms:+12819179914?body=Hi%20Dean%2C%20I%20need%20help%20with%20my%20network%20%2F%20smart%20home.\">Text Dean</a><a class=\"btn btn-navy\" href=\"tel:+12819179914\">Call (281) 917-9914</a></div>";
+  }
+  out.innerHTML=h;
+}
+root.querySelectorAll(".est-opts").forEach(function(g){
+  g.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    S[g.getAttribute("data-step")]=b.getAttribute("data-v");
+    g.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x===b)});
+    render();
+  });
+});
+render();
+})();
+// Staggered scroll reveals (crew #4) — the .rv start state is added by JS
+// only (nothing hidden with JS off) and skipped under prefers-reduced-motion.
+(function(){
+if(!("IntersectionObserver"in window))return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var els=document.querySelectorAll(".card, .step");
+if(!els.length)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add("rv-in");
+  setTimeout(function(){el.classList.remove("rv","rv-in");el.style.transitionDelay=""},1100);
+})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+els.forEach(function(el){
+  if(el.getBoundingClientRect().top<window.innerHeight*.92)return;
+  var p=el.parentNode;p.__rvi=(p.__rvi||0)+1;
+  el.style.transitionDelay=Math.min((p.__rvi-1)*70,350)+"ms";
+  el.classList.add("rv");io.observe(el);
+});
 })();
 </script>
 </body>
